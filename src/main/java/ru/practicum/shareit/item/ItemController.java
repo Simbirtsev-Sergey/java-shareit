@@ -13,11 +13,12 @@ import java.util.Collection;
 @AllArgsConstructor
 @RequestMapping("/items")
 public class ItemController {
+    private static final String REQUEST_HEADER = "X-Sharer-User-Id";
 
     private final ItemService itemService;
 
     @GetMapping
-    public Collection<Item> getItemsByOwner(@RequestHeader("X-Sharer-User-Id") final Long userId) {
+    public Collection<Item> getItemsByOwner(@RequestHeader(REQUEST_HEADER) final Long userId) {
         return itemService.getItemsByOwner(userId);
     }
 
@@ -29,13 +30,13 @@ public class ItemController {
     @PatchMapping("/{itemId}")
     public Item update(@PathVariable final Long itemId,
                        @RequestBody final UpdateItemRequest request,
-                       @RequestHeader("X-Sharer-User-Id") Long userId) {
+                       @RequestHeader(REQUEST_HEADER) Long userId) {
         return itemService.update(itemId, userId, request);
     }
 
     @PostMapping
     public Item create(@Valid @RequestBody final ItemDto itemDto,
-                       @RequestHeader("X-Sharer-User-Id") Long userId) {
+                       @RequestHeader(REQUEST_HEADER) Long userId) {
         return itemService.create(itemDto, userId);
     }
 
